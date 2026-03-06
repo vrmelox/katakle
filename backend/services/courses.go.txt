@@ -1,0 +1,21 @@
+// package services
+
+// import (
+//     "database/sql"
+// )
+
+// type CourseService struct {
+//     db *sql.DB
+// }
+
+// func NewCourseService(db *sql.DB) *CourseService {
+//     return &CourseService{db: db}
+// }
+
+// func (cs *CourseService) GetAllCourses() ([]models.Course, error) {
+//     // logique métier
+// }
+
+// func (cs *CourseService) CreateCourse(course *models.Course) error {
+//     // validation, logique, etc.
+// }

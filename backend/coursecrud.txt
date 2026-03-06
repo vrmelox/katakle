@@ -1,0 +1,20 @@
+// ============================
+// MODELS - models/course.go
+// ============================
+
+
+
+// ============================
+// SERVICES - services/course_service.go
+// ============================
+
+// ============================
+// CONTROLLERS - controllers/course_controller.go
+// ============================
+
+
+// ============================
+// ROUTES - routes/course_routes.go
+// ============================
+
+package routes

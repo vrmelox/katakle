@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: eduhive-psql
+    environment:
+      POSTGRES_USER: eduhive_user
+      POSTGRES_PASSWORD: eduhive_pwd
+      POSTGRES_DB: eduhive_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    
+volumes:
+  postgres_data:

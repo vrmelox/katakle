@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS chapters;
+DROP TABLE IF EXISTS sub_chapters;
+DROP TABLE IF EXISTS resources;
+DROP TABLE IF EXISTS exercises;

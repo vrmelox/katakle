@@ -1,0 +1,16 @@
+DROP TYPE IF EXISTS user_role;
+DROP TYPE IF EXISTS subscription_plan_type;
+DROP TYPE IF EXISTS subscription_status;
+DROP TYPE IF EXISTS course_type;
+DROP TYPE IF EXISTS course_level;
+DROP TYPE IF EXISTS resource_type;
+DROP TYPE IF EXISTS exercise_type;
+DROP TYPE IF EXISTS inscription_status;
+DROP TYPE IF EXISTS progress_status;
+DROP TYPE IF EXISTS session_live_status;
+DROP TYPE IF EXISTS payment_status;
+DROP TYPE IF EXISTS payment_method;
+DROP TYPE IF EXISTS notification_type;
+DROP TYPE IF EXISTS activity_type;
+DROP TYPE IF EXISTS entity_type;
+DROP TYPE IF EXISTS commentable_entity;

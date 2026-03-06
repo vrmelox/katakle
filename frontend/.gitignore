@@ -1,0 +1,8 @@
+/node_modules
+.process.env
+.next
+.env
+.env.local
+.backend/.env
+.backend/G-EIP-600-COT-6-1-eip-21/
+frontend/env

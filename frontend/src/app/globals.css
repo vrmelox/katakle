@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAFAFA;
+  --foreground: #171717;
+  --font-cera-pro: 'Cera Pro', system-ui, sans-serif;
+  --font-inter: 'Inter', system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: #2D5F3F;
+  --color-primary-light: #4CAF50;
+  --color-secondary: #F5FF80;
+  --color-accent: #0080FF;
+  --font-sans: var(--font-cera-pro);
+
+  /* Radius pour les éléments arrondis */
+  --radius-lg: 1rem;
+  --radius-md: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171717;
+    --foreground: #E8E8E8;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-cera-pro), sans-serif;
+  position: relative;
+}
+
+body {
+  background-color: #FAFAFA;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg ");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  color: var(--foreground);
+  font-family: var(--font-cera-pro), sans-serif;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+
+/* Utilité pour les highlights jaunes */
+.highlight {
+  background-color: var(--color-secondary);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  display: inline-block;
+}

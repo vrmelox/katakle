@@ -1,0 +1,75 @@
+FICHIERS CRÉÉS — Intégration de la création de cours (frontend ↔ backend)
+=========================================================================
+
+1. frontend/src/api/courseService.ts
+   ─────────────────────────────────
+   Pourquoi : Le frontend n'avait aucun moyen d'appeler les routes du backend
+   pour les cours. Ce fichier centralise toutes les fonctions API typées :
+   - createCourse, updateCourse, deleteCourse
+   - createChapter, updateChapter, deleteChapter
+   - createSubChapter, deleteSubChapter
+   - createResource, deleteResource
+   Il réutilise l'instance axios existante (`api`) qui gère déjà le JWT
+   (Authorization header) et les erreurs globales (401, 403, etc.).
+
+2. frontend/src/contexts/NewCourseContext.tsx
+   ──────────────────────────────────────────
+   Pourquoi : Le wizard de création de cours a 4 étapes distinctes
+   (CourseDetails, CourseContent, Preview, Publish), chacune dans son propre
+   composant. Il fallait un état partagé entre ces étapes pour que :
+   - Les données du formulaire de l'étape 1 soient accessibles à la page
+     (pour l'envoyer au backend).
+   - L'UUID du cours créé (retourné par le backend) soit visible à l'étape 2
+     (pour y attacher les chapitres).
+   Sans ce contexte, chaque composant aurait son propre état cloisonné.
+
+FICHIERS MODIFIÉS (et pourquoi)
+================================
+
+3. frontend/src/components/CourseDetails.tsx
+   ──────────────────────────────────────────
+   Pourquoi : Le composant utilisait un état local qui ne remontait jamais
+   vers la page parente. Il a été réécrit pour lire/écrire dans
+   NewCourseContext, avec les champs correctement nommés selon le schéma
+   backend (domain_id, type, level, language, etc.).
+   La duplication du garde d'auth (useEffect role check) a aussi été retirée
+   car elle était déjà gérée dans new-course/page.tsx.
+
+4. frontend/src/components/CourseContent.tsx
+   ──────────────────────────────────────────
+   Pourquoi : Le composant gérait les chapitres/sous-chapitres/ressources
+   en local uniquement (aucun appel API). Il a été mis à jour pour :
+   - Créer un chapitre dans le backend au moment du blur sur le titre.
+   - Créer un sous-chapitre pareil.
+   - Créer une ressource sur clic d'un bouton "Save" explicite.
+   - Supprimer les éléments déjà sauvegardés via DELETE quand l'utilisateur
+     les retire de l'UI.
+   Les UUIDs retournés par le backend sont stockés sur les objets locaux pour
+   savoir lesquels ont déjà été persistés.
+
+5. frontend/src/app/(dashboard)/new-course/page.tsx
+   ──────────────────────────────────────────────────
+   Pourquoi : La page orchestrait les étapes sans jamais appeler le backend.
+   Elle a été modifiée pour :
+   - Envelopper tout avec <NewCourseProvider>.
+   - Appeler createCourse() lors du passage étape 1 → 2 (avec validation et
+     affichage d'erreur).
+   - Appeler updateCourse({ published: true }) lors du clic sur "Publish".
+   - Afficher un spinner, des bannières d'erreur et marquer les étapes
+     complètes avec ✓.
+
+6. frontend/src/types/types.ts
+   ────────────────────────────
+   Pourquoi : Les interfaces Chapter, SubChapter et Resource ne possédaient
+   pas de champ pour stocker l'identifiant backend. Sans ça, impossible de
+   savoir si un élément a déjà été créé côté serveur.
+   Ajouts : uuid? sur Chapter et SubChapter, backendId? sur Resource.
+
+7. backend/routes/course.go
+   ─────────────────────────
+   Pourquoi : Les paramètres de route étaient nommés :uuid pour tous les
+   groupes, mais le contrôleur lisait c.Param("course_uuid"),
+   c.Param("chapter_uuid") et c.Param("sub_chapter_uuid"). Ce décalage
+   causait des chaînes vides silencieuses dans les handlers.
+   Correction : les routes utilisent maintenant :course_uuid, :chapter_uuid,
+   :sub_chapter_uuid selon le contexte.
